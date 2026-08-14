@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pesan - Perfect Coffee</title>
+</head>
+
+<body bgcolor="#f5f0e8">
+<audio autoplay loop>
+    <source src="coffeee.mp3" type="audio/mpeg">
+</audio>
+<center>
+
+    <hr>
+
+    <h2>☕ PESAN SEKARANG</h2>
+
+    <form onsubmit="pesan(); return false;">
+
+        <p>
+            Nama:
+            <br>
+            <input type="text" id="nama">
+        </p>
+
+        <p>
+            Pilih Coffee:
+            <br>
+            <select id="coffee">
+
+                <option value="">-- Pilih Coffee --</option>
+
+                <option>Americano - Rp35.000</option>
+                <option>Kopi Susu - Rp38.000</option>
+                <option>Latte - Rp40.000</option>
+                <option>Cappuccino - Rp45.000</option>
+                <option>Matcha - Rp50.000</option>
+
+                <option>Gayo - Rp50.000 / 100 gram</option>
+                <option>Toraja - Rp55.000 / 100 gram</option>
+                <option>Kintamani - Rp60.000 / 100 gram</option>
+                <option>Java Coffee - Rp55.000 / 100 gram</option>
+                <option>Flores - Rp65.000 / 100 gram</option>
+                <option>Robusta - Rp50.000 / 100 gram</option>
+
+            </select>
+        </p>
+
+        <p>
+            Jumlah:
+            <br>
+            <input type="number" id="jumlah" min="1">
+        </p>
+
+        <p>
+            Metode Pembayaran:
+            <br>
+            <input type="radio" name="bayar" value="Cash"> Cash
+            <input type="radio" name="bayar" value="Transfer"> Transfer
+        </p>
+
+        <br>
+
+        <input type="submit" value="Pesan Sekarang">
+        <input type="reset" value="Reset">
+
+    </form>
+
+    <br><br>
+
+    <p id="hasil"></p>
+
+    <a href="home.html">Kembali ke Menu Utama</a>
+
+</center>
+
+<script>
+
+function pesan() {
+
+    var nama = document.getElementById("nama").value;
+    var coffee = document.getElementById("coffee").value;
+    var jumlah = document.getElementById("jumlah").value;
+    var bayar = document.querySelector('input[name="bayar"]:checked');
+
+    if (nama == "" || coffee == "" || jumlah == "" || bayar == null) {
+
+        document.getElementById("hasil").innerHTML =
+        "<font color='red'><b>❌ Pesanan tidak tersedia.<br>Silakan lengkapi semua data.</b></font>";
+
+    } else {
+
+        window.location.href = "sukses.html";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
